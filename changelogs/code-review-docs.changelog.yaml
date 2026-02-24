@@ -1,0 +1,25 @@
+command: code-review-docs
+current_version: 1.0.0
+current_schema_version: 1.0.0
+
+changelog:
+  - version: 1.0.0
+    date: 2025-01-18
+    schema_version: 1.0.0
+    type: major
+    summary: "Initial versioned release"
+    changes:
+      sections:
+        added: []
+        removed: []
+        modified: []
+
+      instructions:
+        added: []
+        removed: []
+
+      consolidation: []
+
+      arguments:
+        added: []
+        removed: []

@@ -1,0 +1,134 @@
+schema: claude-md-root
+version: 1.0.0
+description: Schema for root-level project CLAUDE.md files
+
+sections:
+  - name: title
+    pattern: "^# .+"
+    required: true
+    order: 1
+    description: "Project name as heading"
+
+  - name: tagline
+    pattern: "^> .+"
+    required: true
+    order: 2
+    description: "One-line project description"
+
+  - name: quick_start
+    heading: "## Quick Start"
+    required: true
+    order: 3
+    content_type: mixed
+    description: "Setup and usage instructions"
+
+  - name: documentation_index
+    heading: "## Documentation Index"
+    required: true
+    order: 4
+    content_type: subsections_with_tables
+    subsections:
+      - "### Core Modules"
+      - "### Supporting"
+      - "### Submodules"
+    description: "Links to all CLAUDE.md files in project"
+
+  - name: architecture
+    heading: "## Architecture"
+    required: true
+    order: 5
+    content_type: subsections
+    subsections:
+      - "### System Overview"
+      - "### Component Diagram"
+      - "### Layer Responsibilities"
+      - "### Data Flow"
+      - "### Key Design Decisions"
+      - "### Dependencies"
+      - "### Constraints & Rules"
+    description: "Technical architecture documentation"
+
+  - name: design_requirements
+    heading: "## Design Requirements & Standards"
+    required: false
+    order: 6
+    content_type: subsections
+    subsections:
+      - "### Required Libraries & Frameworks"
+      - "### Required Tooling (Must Pass)"
+      - "### Design Patterns (Enforced)"
+      - "### Coding Conventions"
+      - "### Anti-patterns (Explicitly Forbidden)"
+    description: "Enforced design standards for new code"
+    added_in_version: "1.0.0"
+
+  - name: commands
+    heading: "## Commands"
+    required: false
+    order: 7
+    condition: is_plugin
+    content_type: table
+    description: "Available commands (for plugins)"
+
+  - name: agents
+    heading: "## Agents"
+    required: false
+    order: 8
+    condition: is_plugin
+    content_type: table
+    description: "Available agents (for plugins)"
+
+  - name: configuration
+    heading: "## Configuration"
+    required: false
+    order: 9
+    content_type: mixed
+    description: "Configuration options and files"
+
+  - name: development
+    heading: "## Development"
+    required: true
+    order: 10
+    content_type: mixed
+    description: "Development workflow and contribution guide"
+
+  - name: dependencies
+    heading: "## Dependencies"
+    required: false
+    order: 11
+    content_type: subsections
+    subsections:
+      - "### External Tools (Optional)"
+    description: "External dependencies and tools"
+
+  - name: related_documentation
+    heading: "## Related Documentation"
+    required: false
+    order: 12
+    content_type: list
+    description: "Links to external documentation"
+
+  - name: manual_notes
+    marker: "<!-- MANUAL NOTES -->"
+    required: true
+    order: 999
+    preserve_on_update: true
+    description: "User-added notes preserved across updates"
+
+metadata:
+  preserve_markers:
+    - "<!-- MANUAL NOTES -->"
+    - "<!-- MANUAL -->"
+    - "<!-- /MANUAL -->"
+
+consolidation_rules:
+  - type: duplicate_paragraph
+    threshold: 0.85
+    action: keep_more_complete
+
+  - type: similar_examples
+    threshold: 0.70
+    action: merge
+
+  - type: duplicate_dependency
+    action: keep_single

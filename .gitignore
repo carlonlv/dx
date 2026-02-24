@@ -1,0 +1,10 @@
+# Claude Code local files
+.claude/
+
+# Backups
+*.bak
+*.backup.*
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,14 @@
+{
+  "name": "local-dx",
+  "description": "Local development marketplace for dx plugin",
+  "owner": {
+    "name": "Developer"
+  },
+  "plugins": [
+    {
+      "name": "dx",
+      "description": "Developer experience toolkit: documentation, testing, code review, and workflow automation",
+      "source": "./"
+    }
+  ]
+}

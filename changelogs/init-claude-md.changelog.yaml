@@ -1,0 +1,102 @@
+command: init-claude-md
+current_version: 1.0.0
+current_schema_version: 1.0.0
+
+changelog:
+  - version: 1.0.0
+    date: 2025-01-18
+    schema_version: 1.0.0
+    type: major
+    summary: "Initial versioned release with implementation details and design requirements"
+    changes:
+      sections:
+        added:
+          - path: "## Implementation Overview"
+            after: "## Structure"
+            template: |
+              ## Implementation Overview
+
+              [Describe how the module works internally:
+              - Core algorithm or approach used
+              - Data flow through the module
+              - Key abstractions and their responsibilities
+              - State management approach (if applicable)]
+
+          - path: "## Implementation Details & Gotchas"
+            after: "## Implementation Overview"
+            template: |
+              ## Implementation Details & Gotchas
+
+              [Document non-obvious, niche, or project-specific details:
+              - Unusual patterns or conventions
+              - Performance considerations
+              - Edge cases handled specially
+              - Known limitations or technical debt
+              - Threading/concurrency considerations
+              - Any "magic" values and why they exist]
+
+              - **[Topic]**: [Explanation]
+
+          - path: "## Design Requirements & Standards"
+            after: "### Constraints & Rules"
+            condition: is_root
+            template: |
+              ## Design Requirements & Standards
+
+              **IMPORTANT**: All new code MUST adhere to these requirements.
+
+              ### Required Libraries & Frameworks
+              | Purpose | Required Library | Notes |
+              |---------|------------------|-------|
+
+              ### Required Tooling (Must Pass)
+              | Tool | Command | Requirement |
+              |------|---------|-------------|
+
+              ### Design Patterns (Enforced)
+              - **Pattern**: Description
+
+              ### Coding Conventions
+              - **Convention**: Description
+
+              ### Anti-patterns (Explicitly Forbidden)
+              - Description
+
+        removed: []
+        modified: []
+
+      instructions:
+        added:
+          - "Embed version metadata in generated files using <!-- dx-metadata --> comment"
+          - "Analyze code comments for TODO, HACK, NOTE, IMPORTANT, WARNING markers"
+          - "Look for magic values and document their rationale"
+          - "Identify design patterns in use (DI, Repository, etc.)"
+          - "Check CI config for required tooling"
+          - "Detect required libraries from package files"
+        removed: []
+
+      consolidation:
+        - type: duplicate_paragraph
+          threshold: 0.85
+          description: "Remove paragraphs with >85% similarity"
+
+        - type: similar_examples
+          threshold: 0.70
+          description: "Merge similar code examples"
+
+        - type: cross_section_duplicate
+          sections: ["purpose", "implementation_overview"]
+          description: "Keep overlapping content in Purpose only"
+
+      arguments:
+        added:
+          - name: "--include-folders"
+            description: "Force include specific folders (comma-separated names or ./paths)"
+          - name: "--exclude-folders"
+            description: "Exclude specific folders (comma-separated names or ./paths)"
+          - name: "--existing"
+            values: ["skip", "update"]
+            description: "Handle existing CLAUDE.md files"
+        removed:
+          - name: "--include-submodules"
+            reason: "Replaced by --include-folders"

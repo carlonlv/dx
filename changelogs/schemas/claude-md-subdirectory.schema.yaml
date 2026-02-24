@@ -1,0 +1,114 @@
+schema: claude-md-subdirectory
+version: 1.0.0
+description: Schema for subdirectory/module CLAUDE.md files
+
+sections:
+  - name: title
+    pattern: "^# .+"
+    required: true
+    order: 1
+    description: "Directory/module name as heading"
+
+  - name: tagline
+    pattern: "^> .+"
+    required: true
+    order: 2
+    description: "One-line description of what this module does"
+
+  - name: purpose
+    heading: "## Purpose"
+    required: true
+    order: 3
+    content_type: prose
+    min_sentences: 2
+    max_sentences: 5
+    description: "2-3 sentences explaining what, why, and who uses it"
+
+  - name: key_files
+    heading: "## Key Files"
+    required: true
+    order: 4
+    content_type: table
+    columns: ["File", "Purpose"]
+    description: "Table of important files with descriptions"
+
+  - name: structure
+    heading: "## Structure"
+    required: false
+    order: 5
+    condition: has_subdirectories
+    content_type: list
+    description: "List of subdirectories if present"
+
+  - name: implementation_overview
+    heading: "## Implementation Overview"
+    required: true
+    order: 6
+    content_type: prose
+    description: "How the module works internally"
+    added_in_version: "1.0.0"
+
+  - name: implementation_details
+    heading: "## Implementation Details & Gotchas"
+    required: false
+    order: 7
+    content_type: list
+    description: "Non-obvious details developers need to know"
+    added_in_version: "1.0.0"
+
+  - name: dependencies
+    heading: "## Dependencies"
+    required: true
+    order: 8
+    content_type: subsections
+    subsections:
+      - "### Internal"
+      - "### External"
+    description: "Internal and external dependencies"
+
+  - name: usage
+    heading: "## Usage"
+    required: false
+    order: 9
+    content_type: code_block
+    description: "Example code showing how to use this module"
+
+  - name: testing
+    heading: "## Testing"
+    required: false
+    order: 10
+    content_type: code_block
+    description: "Commands to test this module"
+
+  - name: related
+    heading: "## Related"
+    required: true
+    order: 11
+    content_type: list
+    description: "Links to parent, children, and related modules"
+
+  - name: manual_notes
+    marker: "<!-- MANUAL NOTES -->"
+    required: true
+    order: 999
+    preserve_on_update: true
+    description: "User-added notes preserved across updates"
+
+metadata:
+  preserve_markers:
+    - "<!-- MANUAL NOTES -->"
+    - "<!-- MANUAL -->"
+    - "<!-- /MANUAL -->"
+
+consolidation_rules:
+  - type: duplicate_paragraph
+    threshold: 0.85
+    action: keep_more_complete
+
+  - type: similar_examples
+    threshold: 0.70
+    action: merge
+
+  - type: cross_section_duplicate
+    sections: ["purpose", "implementation_overview"]
+    action: keep_in_first
