@@ -8,8 +8,8 @@ This directory contains version changelogs for dx commands, enabling incremental
 changelogs/
 ├── README.md                           # This file
 ├── init-claude-md.changelog.yaml       # Changelog for init-claude-md command
-├── docs-pr.changelog.yaml              # Changelog for docs-pr command
-├── check-test.changelog.yaml           # Changelog for check-test command
+├── pull-commit-pr.changelog.yaml              # Changelog for pull-commit-pr command
+├── lint-test.changelog.yaml           # Changelog for lint-test command
 ├── code-review-docs.changelog.yaml     # Changelog for code-review-docs command
 ├── help.changelog.yaml                 # Changelog for help command
 └── schemas/

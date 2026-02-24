@@ -1,4 +1,4 @@
-command: check-test
+command: lint-test
 current_version: 1.0.0
 current_schema_version: 1.0.0
 

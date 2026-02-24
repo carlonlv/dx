@@ -11,7 +11,7 @@ allowed-tools: ["WebFetch", "WebSearch", "Read", "Write"]
 Show comprehensive help for the DX plugin. If a specific command name is provided as $1, show detailed help for that command.
 
 ### Arguments
-- `[command-name]`: Show detailed help for specific command (docs-pr, check-test, init-claude-md, code-review-docs)
+- `[command-name]`: Show detailed help for specific command (pull-commit-pr, lint-test, init-claude-md, code-review-docs)
 - `--fetch`: Fetch latest documentation from Claude Code official sources
 - `--customize`: Show detailed customization instructions for extending the plugin
 
@@ -21,17 +21,17 @@ Show comprehensive help for the DX plugin. If a specific command name is provide
 
 | Command | Purpose | Quick Example |
 |---------|---------|---------------|
-| `/dx:docs-pr` | Update CLAUDE.md files and create PR | `/dx:docs-pr my-branch` |
-| `/dx:check-test` | Run language-aware linters and tests | `/dx:check-test --fix` |
+| `/dx:pull-commit-pr` | Update CLAUDE.md files and create PR | `/dx:pull-commit-pr my-branch` |
+| `/dx:lint-test` | Run language-aware linters and tests | `/dx:lint-test --fix` |
 | `/dx:init-claude-md` | Initialize CLAUDE.md hierarchy | `/dx:init-claude-md --exclude-folders=legacy` |
 | `/dx:code-review-docs` | Generate code review report | `/dx:code-review-docs --aspects=dead,gaps` |
-| `/dx:help` | This documentation | `/dx:help check-test` |
+| `/dx:help` | This documentation | `/dx:help lint-test` |
 
 ---
 
 # Command Documentation
 
-## 1. `/dx:docs-pr` - Documentation PR Creator
+## 1. `/dx:pull-commit-pr` - Documentation PR Creator
 
 ### Purpose
 Automates the workflow of updating all CLAUDE.md files in a repository with current project state, committing the changes, and creating a pull request.
@@ -70,10 +70,10 @@ None - this command uses sensible defaults. To skip certain directories, they sh
 ### Examples
 ```bash
 # Use auto-generated branch name
-/dx:docs-pr
+/dx:pull-commit-pr
 
 # Specify branch name
-/dx:docs-pr quarterly-docs-update
+/dx:pull-commit-pr quarterly-docs-update
 
 # After running, you'll see:
 # - Branch created: docs/update-claude-md-20240115
@@ -88,7 +88,7 @@ None - this command uses sensible defaults. To skip certain directories, they sh
 
 ---
 
-## 2. `/dx:check-test` - Smart Project Checker & Test Runner
+## 2. `/dx:lint-test` - Smart Project Checker & Test Runner
 
 ### Purpose
 Automatically detects your project type(s) and runs the appropriate linters, type checkers, formatters, and test suites. Generates a quality report.
@@ -188,19 +188,19 @@ Automatically detects your project type(s) and runs the appropriate linters, typ
 ### Examples
 ```bash
 # Run everything with defaults
-/dx:check-test
+/dx:lint-test
 
 # Only run linters, skip tests
-/dx:check-test --check-only
+/dx:lint-test --check-only
 
 # Auto-fix formatting issues
-/dx:check-test --fix
+/dx:lint-test --fix
 
 # Show all issues (no truncation)
-/dx:check-test --top=all
+/dx:lint-test --top=all
 
 # Quick iteration: tests only
-/dx:check-test --test-only
+/dx:lint-test --test-only
 ```
 
 ### Output
@@ -485,7 +485,7 @@ If `--customize` is specified, show the following:
 
 ## Adding a New Language
 
-Edit `commands/check-test.md`:
+Edit `commands/lint-test.md`:
 
 1. Add detection in context section using the bash execution syntax (exclamation mark followed by backtick-wrapped command):
 ```text

@@ -11,13 +11,13 @@ This is a Claude Code plugin. To use it:
 
 ```bash
 # Run linters and tests
-/dx:check-test
+/dx:lint-test
 
 # Initialize CLAUDE.md documentation
 /dx:init-claude-md
 
 # Update docs and create PR
-/dx:docs-pr
+/dx:pull-commit-pr
 
 # Generate code review report
 /dx:code-review-docs
@@ -80,7 +80,7 @@ This is a Claude Code plugin that provides developer workflow automation through
 
 ### Data Flow
 
-1. **Command Invocation**: User runs `/dx:check-test` → Command loaded from `commands/check-test.md`
+1. **Command Invocation**: User runs `/dx:lint-test` → Command loaded from `commands/lint-test.md`
 2. **Agent Spawning**: Command may spawn agents via Task tool → Agent loaded from `agents/`
 3. **Tool Execution**: Commands/agents use allowed tools (Bash, Read, Write, etc.)
 4. **Output**: Results displayed to user, files written if needed
@@ -90,9 +90,9 @@ This is a Claude Code plugin that provides developer workflow automation through
 | Command | Purpose |
 |---------|---------|
 | `/dx:help` | Show plugin documentation and customization guide |
-| `/dx:check-test` | Run language-aware linters and test suites |
+| `/dx:lint-test` | Run language-aware linters and test suites |
 | `/dx:init-claude-md` | Initialize hierarchical CLAUDE.md structure |
-| `/dx:docs-pr` | Update documentation and create pull request |
+| `/dx:pull-commit-pr` | Update documentation and create pull request |
 | `/dx:code-review-docs` | Generate multi-aspect code review report |
 
 ## Agents

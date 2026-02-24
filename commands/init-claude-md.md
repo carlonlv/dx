@@ -490,5 +490,5 @@ Root Documentation Index updated with 12 entries.
 Next steps:
   - Review generated/updated files
   - Add or update manual notes in <!-- MANUAL NOTES --> sections
-  - Run '/dx:docs-pr' to commit and create a PR
+  - Run '/dx:pull-commit-pr' to commit and create a PR
 ```

@@ -1,16 +1,16 @@
 {
   "_comment": "Content hashes for detecting command changes. Hash excludes version line.",
-  "_generated": "2025-01-18",
+  "_generated": "2026-02-23",
 
   "init-claude-md": {
     "hash": "initial",
     "version": "1.0.0"
   },
-  "docs-pr": {
+  "pull-commit-pr": {
     "hash": "initial",
     "version": "1.0.0"
   },
-  "check-test": {
+  "lint-test": {
     "hash": "initial",
     "version": "1.0.0"
   },

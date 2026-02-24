@@ -11,9 +11,9 @@ This directory contains command definitions that users invoke with `/dx:<command
 | File | Purpose |
 |------|---------|
 | `help.md` | Show DX plugin documentation and customization guide |
-| `check-test.md` | Run language-aware linters, type checkers, and test suites |
+| `lint-test.md` | Run language-aware linters, type checkers, and test suites |
 | `init-claude-md.md` | Initialize hierarchical CLAUDE.md documentation structure |
-| `docs-pr.md` | Update CLAUDE.md files and create a pull request |
+| `pull-commit-pr.md` | Update CLAUDE.md files and create a pull request |
 | `code-review-docs.md` | Generate comprehensive multi-aspect code review report |
 
 ## Command Structure
@@ -33,18 +33,18 @@ The markdown body contains:
 | Command | Invocation | Purpose |
 |---------|------------|---------|
 | Help | `/dx:help [cmd]` | Show documentation |
-| Check & Test | `/dx:check-test` | Run linters and tests |
+| Check & Test | `/dx:lint-test` | Run linters and tests |
 | Init Docs | `/dx:init-claude-md` | Create CLAUDE.md hierarchy |
-| Docs PR | `/dx:docs-pr` | Update docs and create PR |
+| Docs PR | `/dx:pull-commit-pr` | Update docs and create PR |
 | Code Review | `/dx:code-review-docs` | Generate review report |
 
 ## Usage
 
 Invoke commands from Claude Code:
 ```
-/dx:check-test --fix
+/dx:lint-test --fix
 /dx:init-claude-md --depth=3
-/dx:docs-pr my-branch-name
+/dx:pull-commit-pr my-branch-name
 ```
 
 ## Dependencies

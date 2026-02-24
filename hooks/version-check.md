@@ -203,7 +203,7 @@ If multiple commands are staged:
   ```
   ✅ Version bumps applied:
     - init-claude-md: 1.0.0 → 1.1.0
-    - docs-pr: 1.0.0 → 1.0.1
+    - pull-commit-pr: 1.0.0 → 1.0.1
   ⏭️  Skipped:
     - help (no content changes)
   ```

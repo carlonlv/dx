@@ -12,8 +12,8 @@ This directory contains changelog files that track version history for each dx c
 |------|---------|
 | `README.md` | Documentation of changelog format and usage |
 | `init-claude-md.changelog.yaml` | Version history for init-claude-md command |
-| `docs-pr.changelog.yaml` | Version history for docs-pr command |
-| `check-test.changelog.yaml` | Version history for check-test command |
+| `pull-commit-pr.changelog.yaml` | Version history for pull-commit-pr command |
+| `lint-test.changelog.yaml` | Version history for lint-test command |
 | `code-review-docs.changelog.yaml` | Version history for code-review-docs command |
 | `help.changelog.yaml` | Version history for help command |
 
